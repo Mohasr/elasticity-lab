@@ -1,0 +1,126 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e4">
+  <meta name="description" content="Elasticity Lab — a Microeconomics review of price, income, cross-price, and supply elasticity built from Sections 5 and 6, with slide questions and extra practice.">
+  <title>Elasticity Lab — Microeconomics Sections 5 & 6</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e6e6a'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23f4f0e4'%3E%CE%B5%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+  <div class="paper-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" aria-label="Elasticity Lab home">
+        <span class="brand-mark">ε</span>
+        <span class="brand-copy">
+          <b>Elasticity Lab</b>
+          <small>Microeconomics · Sections 5 &amp; 6</small>
+        </span>
+      </a>
+      <div class="top-actions">
+        <span class="top-stat"><b id="top-answered">0</b> / <span id="top-total">67</span> answered</span>
+        <button class="text-button" id="review-button" type="button">Review</button>
+        <button class="icon-button" id="theme-button" type="button" title="Toggle theme" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="side-block">
+        <div class="side-head">
+          <span class="side-label">Progress</span>
+          <b id="progress-percent">0%</b>
+        </div>
+        <div class="track"><i id="progress-fill"></i></div>
+        <p class="side-note" id="progress-caption">0 of 67 answered</p>
+      </section>
+
+      <section class="side-block">
+        <h2 class="side-title">Source</h2>
+        <div class="filter-list" id="source-filters"></div>
+        <p class="legend"><span class="dot slides"></span> Questions reproduced from the lecture files</p>
+        <p class="legend"><span class="dot practice"></span> Questions written for this site</p>
+      </section>
+
+      <section class="side-block">
+        <h2 class="side-title">Topics</h2>
+        <div class="topic-list" id="topic-filters"></div>
+      </section>
+
+      <section class="side-block map-block">
+        <div class="side-head">
+          <h2 class="side-title">Question map</h2>
+          <button class="mini-button" id="clear-filter" type="button">Clear</button>
+        </div>
+        <div class="question-map" id="question-map"></div>
+      </section>
+
+      <button class="reset-button" id="reset-button" type="button">Reset all progress</button>
+    </aside>
+
+    <section class="workspace" id="quiz-view">
+      <div class="brief">
+        <div class="brief-copy">
+          <p class="eyebrow">Microeconomics / Elasticity</p>
+          <h1>One concept,<br><em>every angle.</em></h1>
+          <p class="lede">Every question from the Section 5 and Section 6 decks, plus a written practice set that fills the gaps. Each item is tagged so you always know where it came from.</p>
+          <div class="brief-stats">
+            <span><b id="fact-total">67</b> questions</span>
+            <span><b id="fact-slides">37</b> from the slides</span>
+            <span><b id="fact-practice">30</b> practice</span>
+            <span><b id="fact-topics">8</b> topics</span>
+          </div>
+        </div>
+        <div class="figure" aria-hidden="true">
+          <svg viewBox="0 0 340 220">
+            <path class="fig-grid" d="M40 20v170M40 190h280M40 106h280M180 20v170"/>
+            <path class="fig-line" d="M40 30 300 180"/>
+            <path class="fig-dash" d="M40 30H300M40 106h280M40 180h280"/>
+            <circle class="fig-dot" cx="40" cy="30" r="4"/>
+            <circle class="fig-dot unit" cx="170" cy="105" r="5"/>
+            <circle class="fig-dot" cx="300" cy="180" r="4"/>
+            <text class="fig-label" x="14" y="26">P</text>
+            <text class="fig-label" x="310" y="196">Q</text>
+            <text class="fig-tag" x="54" y="50">elastic</text>
+            <text class="fig-tag" x="146" y="94">unit</text>
+            <text class="fig-tag" x="238" y="158">inelastic</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="view-bar">
+        <span id="filter-label">All questions</span>
+        <span class="view-count" id="filter-count">67 in view</span>
+      </div>
+
+      <article class="question-card" id="question-card"></article>
+
+      <div class="nav-row">
+        <button class="secondary-button" id="prev-button" type="button">← Previous</button>
+        <span class="key-hint">A–D or 1–4 to answer · ← → to move</span>
+        <button class="primary-button" id="next-button" type="button">Next →</button>
+      </div>
+    </section>
+
+    <section class="results hidden" id="results-view"></section>
+  </main>
+
+  <footer class="footer">
+    <p>Built from the two Microeconomics decks (Sections 5 and 6). Slide questions keep their original wording and answers; practice questions are marked separately. Elasticity only — no outside topics.</p>
+    <p class="footer-note">Graph-based true/false items that depend on the slide's labelled figure are covered through conceptual practice questions.</p>
+  </footer>
+
+  <script src="questions.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
